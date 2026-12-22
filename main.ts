@@ -12,6 +12,9 @@ function validate(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("excuse must be exactly one line");
   }
+  if (text !== text.trim()) {
+    throw new Error("excuse must not have leading or trailing whitespace");
+  }
   if (text.length < 1 || text.length > 200) {
     throw new Error(`excuse must be 1-200 characters, got ${text.length}`);
   }
